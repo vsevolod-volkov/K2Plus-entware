@@ -12,35 +12,9 @@ Create bin subdirectory inside home directory (```/root```):
 mkdir ~/bin
 ```
 
-Create ```wget``` python script with simple shell script:
+Download dummy ```wget``` python application with simple shell script:
 ```sh
-cat > ~/bin/wget <<END
-#!/usr/bin/python
-from six.moves import urllib
-import argparse
-from urllib.parse import urlparse, parse_qs
-parser = argparse. ArgumentParser(prog='wget', description='wget dummy')
-parser.add_argument('url')
-parser.add_argument('-O', nargs=1, help='Output file name. Default: STDOUT')
-parser.add_argument('-q', '--quiet', action='store_true')
-args = parser.parse_args()
-if args.O == None:
-    parsed_url = urlparse(args. url)
-    segments = parsed_url.path.rsplit('/', 1)
-    if len(segments) == 2:
-        filename = segments[1]
-    else:
-        filename = parsed_url.path
-elif args.O == ['-']:
-    filename = None
-else:
-    filename = args.O[0]
-
-result = urllib.request.urlretrieve(args.url, filename)
-
-if filename == None:
-    print(open(result[0], 'r').read())
-END
+python -c "from six.moves import urllib; urllib.request.urlretrieve('https://github.com/vsevolod-volkov/K2Plus-entware/raw/refs/heads/main/wget', '~/bin/wget')"
 ```
 
 Make ```wget``` script executable and searchable by shell:
