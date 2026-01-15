@@ -37,7 +37,7 @@ export PATH=/opt/bin:/opt/sbin:$PATH
 Optionally may also add that line to you ```~/.profile``` with command:
 ```sh
 test -f ~/.profile || echo '#!/bin/ash' > ~/.profile
-chmod + x ~/.profile
+chmod +x ~/.profile
 echo >> ~/.profile
 echo 'export PATH=/opt/bin:/opt/sbin:$PATH' >> ~/.profile
 ```
